@@ -15,8 +15,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
-import { handleQuoteRequest } from "@/app/actions";
-import type { GenerateProductQuoteOutput } from "@/ai/flows/generate-product-quote";
 import { Loader2, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,7 +32,6 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function QuoteRequestForm({ productName }: { productName: string }) {
   const [submissionState, setSubmissionState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [quote, setQuote] = useState<GenerateProductQuoteOutput | null>(null);
   const { toast } = useToast();
 
   const form = useForm<FormValues>({
@@ -51,29 +48,19 @@ export default function QuoteRequestForm({ productName }: { productName: string 
 
   async function onSubmit(values: FormValues) {
     setSubmissionState('loading');
-    setQuote(null);
-    try {
-      const result = await handleQuoteRequest(values);
-      if (result) {
-        setQuote(result);
+    console.log("Quote Request Submitted:", values);
+    // Simulate API call
+    setTimeout(() => {
         setSubmissionState('success');
-      } else {
-        throw new Error("Failed to generate quote. The AI model did not return a valid response.");
-      }
-    } catch (error) {
-      console.error(error);
-      setSubmissionState('error');
-      toast({
-        variant: "destructive",
-        title: "Quote Generation Failed",
-        description: "An unexpected error occurred. Please try again later.",
-      });
-    }
+        toast({
+            title: "Quote Request Sent!",
+            description: "Thank you for your request. We'll be in touch with a quote shortly.",
+        });
+    }, 1000);
   }
 
   const resetForm = () => {
     setSubmissionState('idle');
-    setQuote(null);
     form.reset();
   }
 
@@ -81,34 +68,23 @@ export default function QuoteRequestForm({ productName }: { productName: string 
     return (
       <div className="flex flex-col items-center justify-center text-center p-8 space-y-4">
         <Loader2 className="h-12 w-12 animate-spin text-accent" />
-        <p className="text-muted-foreground">Generating your personalized quote...</p>
+        <p className="text-muted-foreground">Submitting your request...</p>
       </div>
     );
   }
   
-  if (submissionState === 'success' && quote) {
+  if (submissionState === 'success') {
     return (
       <Card className="w-full border-0 shadow-none">
         <CardHeader className="text-center p-4">
           <CheckCircle className="h-12 w-12 text-green-500 mx-auto" />
-          <CardTitle className="mt-4 text-2xl">Quote Generated Successfully!</CardTitle>
+          <CardTitle className="mt-4 text-2xl">Request Sent!</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4 text-sm">
-          <div className="p-4 bg-muted rounded-lg space-y-2">
-            <div><strong>Quote ID:</strong> {quote.quoteId}</div>
-            <div><strong>Product:</strong> {quote.productName}</div>
-            <div><strong>Quantity:</strong> {quote.quantity}</div>
-            <div className="font-bold text-lg">Total Price: {new Intl.NumberFormat('en-IN', { style: 'currency', currency: quote.currency || 'USD' }).format(quote.totalPrice)}</div>
-          </div>
-          <div className="text-xs text-muted-foreground">
-            A detailed copy of your quote has been sent to your email.
-            <br />
-            <strong>Unit Price:</strong> {new Intl.NumberFormat('en-IN', { style: 'currency', currency: quote.currency || 'USD' }).format(quote.unitPrice)}
-            <br />
-            <strong>Delivery:</strong> {quote.estimatedDeliveryTime}
-            <br />
-            <strong>Expires:</strong> {new Date(quote.quoteExpiryDate).toLocaleDateString()}
-          </div>
+        <CardContent className="space-y-4 text-sm text-center">
+          <p className="text-muted-foreground">
+            Thank you for your interest in <strong>{productName}</strong>. 
+            A representative will contact you at <strong>{form.getValues('customerEmail')}</strong> with a personalized quote shortly.
+          </p>
           <Button onClick={resetForm} className="w-full mt-4">
             <RefreshCw className="mr-2 h-4 w-4" /> Request Another Quote
           </Button>
@@ -122,7 +98,7 @@ export default function QuoteRequestForm({ productName }: { productName: string 
       <div className="flex flex-col items-center justify-center text-center p-8 space-y-4">
         <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
         <p className="font-semibold text-lg">Something went wrong.</p>
-        <p className="text-muted-foreground">We couldn't generate your quote. Please try again.</p>
+        <p className="text-muted-foreground">We couldn't submit your request. Please try again.</p>
         <Button onClick={resetForm}>
           <RefreshCw className="mr-2 h-4 w-4" /> Try Again
         </Button>
@@ -203,9 +179,9 @@ export default function QuoteRequestForm({ productName }: { productName: string 
           {submissionState === 'loading' ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Generating...
+              Submitting...
             </>
-          ) : 'Get Quote'}
+          ) : 'Request Quote'}
         </Button>
       </form>
     </Form>
