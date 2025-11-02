@@ -5,56 +5,70 @@ import { Package } from "lucide-react";
 import Image from "next/image";
 import QuoteRequestDialog from "./_components/quote-request-dialog";
 
-const products = [
+export const products = [
   {
     id: 'P001',
     name: 'HD Laparoscopic Camera',
     description: 'State-of-the-art HD camera for clear, precise surgical imaging. Compatible with all standard systems.',
-    imageId: 'camera-product'
+    imageId: 'camera-product',
+    category: 'laparoscopic'
   },
   {
     id: 'P002',
     name: 'Trocar Set',
     description: 'Ergonomically designed trocar set for minimal incision and maximum control. Includes multiple sizes.',
-    imageId: 'trocar-product'
+    imageId: 'trocar-product',
+    category: 'laparoscopic'
   },
   {
     id: 'P003',
     name: 'Surgical Hand Instruments',
     description: 'A comprehensive set of high-grade stainless steel instruments, including scissors, graspers, and dissectors.',
-    imageId: 'instruments-product'
+    imageId: 'instruments-product',
+    category: 'laparoscopic'
   },
   {
     id: 'P004',
     name: 'Endoscopy Accessories',
     description: 'Essential accessories for your endoscopy suite, including light cables, cleaning brushes, and adaptors.',
-    imageId: 'accessories-product'
+    imageId: 'accessories-product',
+    category: 'endoscopy'
   },
   {
     id: 'P005',
     name: 'Veress Needle',
     description: 'High-quality Veress needle for safe and effective pneumoperitoneum creation.',
-    imageId: 'hero-image'
+    imageId: 'hero-image',
+    category: 'laparoscopic'
   },
   {
     id: 'P006',
     name: 'Insufflator',
     description: 'Advanced insufflator with real-time pressure monitoring and high flow rates for stable procedures.',
-    imageId: 'accessories-product'
+    imageId: 'accessories-product',
+    category: 'endoscopy'
   },
 ];
 
-export default function ShopPage() {
+type ShopPageProps = {
+    title?: string;
+    description?: string;
+    filter?: (product: typeof products[0]) => boolean;
+}
+
+export default function ShopPage({ title = "Product Catalog", description = "Browse our selection of high-quality medical instruments.", filter }: ShopPageProps) {
+  const displayedProducts = filter ? products.filter(filter) : products;
+    
   return (
     <div className="bg-background">
       <div className="container mx-auto py-16">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-extrabold tracking-tight text-primary font-headline">Product Catalog</h1>
-          <p className="mt-4 text-lg text-muted-foreground">Browse our selection of high-quality medical instruments.</p>
+          <h1 className="text-4xl font-extrabold tracking-tight text-primary font-headline">{title}</h1>
+          <p className="mt-4 text-lg text-muted-foreground">{description}</p>
         </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-          {products.map((product) => {
+          {displayedProducts.map((product) => {
             const image = PlaceHolderImages.find(p => p.id === product.imageId);
             return (
               <Card key={product.id} className="flex flex-col">

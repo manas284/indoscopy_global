@@ -11,22 +11,22 @@ export default function Home() {
     {
       id: 'camera-product',
       title: 'HD Laparoscopic Camera',
-      href: '/shop',
+      href: '/shop/laparoscopic',
     },
     {
       id: 'trocar-product',
       title: 'Trocar Set',
-      href: '/shop',
+      href: '/shop/laparoscopic',
     },
     {
       id: 'instruments-product',
       title: 'Surgical Hand Instruments',
-      href: '/shop',
+      href: '/shop/laparoscopic',
     },
     {
       id: 'accessories-product',
       title: 'Endoscopy Accessories',
-      href: '/shop',
+      href: '/shop/endoscopy',
     },
   ];
 

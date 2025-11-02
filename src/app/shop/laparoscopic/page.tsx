@@ -1,7 +1,11 @@
-import ShopPage from "../page";
+import ShopPage, { products } from "../page";
 
 export default function LaparoscopicPage() {
-    // This is a placeholder. In a real app, you would filter products.
-    // For now, it just renders the main shop page.
-    return <ShopPage />;
+    return (
+        <ShopPage 
+            title="Laparoscopic Instruments"
+            description="High-quality instruments for minimally invasive surgery."
+            filter={(p) => p.category === 'laparoscopic'}
+        />
+    );
 }
