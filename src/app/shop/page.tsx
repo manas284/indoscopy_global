@@ -61,7 +61,7 @@ export const products = [
         Material: '420 Stainless Steel',
         Length: '33cm standard length',
     },
-    availability: 'On Backorder' as const,
+    availability: 'In Stock' as const,
   },
   {
     id: 'P004',
@@ -114,7 +114,7 @@ export const products = [
         'Pressure Control': '0-30 mmHg',
         Display: 'Large LCD Touchscreen',
     },
-    availability: 'Out of Stock' as const,
+    availability: 'In Stock' as const,
   },
 ];
 
