@@ -35,6 +35,12 @@
       "description": "A modern and clean medical facility or laboratory.",
       "imageUrl": "https://images.unsplash.com/photo-1732376800702-c555160a4f21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtZWRpY2FsJTIwZmFjaWxpdHl8ZW58MHx8fHwxNzYyMDYxMTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "medical facility"
+    },
+    {
+      "id": "insufflator-product",
+      "description": "A modern medical insufflator machine with a digital display screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1675104236783-a1fd9f5a38cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZWRpY2FsJTIwaW5zdWZmbGF0b3J8ZW58MHx8fHwxNzYyMDYxNTE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical insufflator"
     }
   ]
 }
