@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A collection of modern laparoscopic instruments arranged neatly on a light blue surface.",
+      "imageUrl": "https://images.unsplash.com/photo-1620159074131-6c50abad16b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGFwYXJvc2NvcGljJTIwaW5zdHJ1bWVudHN8ZW58MHx8fHwxNzYyMDYxMTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laparoscopic instruments"
+    },
+    {
+      "id": "camera-product",
+      "description": "A high-definition laparoscopic camera system with its cable.",
+      "imageUrl": "https://images.unsplash.com/photo-1698913464331-b71a8d32b4da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsYXBhcm9zY29waWMlMjBjYW1lcmF8ZW58MHx8fHwxNzYyMDYxMTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laparoscopic camera"
+    },
+    {
+      "id": "trocar-product",
+      "description": "A set of surgical trocars with ergonomic blue handles.",
+      "imageUrl": "https://picsum.photos/seed/trocar/400/400",
+      "imageHint": "trocar set"
+    },
+    {
+      "id": "instruments-product",
+      "description": "A trio of stainless steel surgical hand instruments, including scissors and forceps.",
+      "imageUrl": "https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdXJnaWNhbCUyMHNjaXNzb3JzfGVufDB8fHx8MTc2MjA2MTEyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "surgical scissors"
+    },
+    {
+      "id": "accessories-product",
+      "description": "Various accessories for an endoscopy camera setup.",
+      "imageUrl": "https://images.unsplash.com/photo-1565647946321-a146ac24a220?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlbmRvc2NvcHklMjBhY2Nlc3Nvcmllc3xlbnwwfHx8fDE3NjIwNjExMjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "endoscopy accessories"
+    },
+    {
+      "id": "about-team",
+      "description": "A modern and clean medical facility or laboratory.",
+      "imageUrl": "https://images.unsplash.com/photo-1732376800702-c555160a4f21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtZWRpY2FsJTIwZmFjaWxpdHl8ZW58MHx8fHwxNzYyMDYxMTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical facility"
+    }
+  ]
 }
